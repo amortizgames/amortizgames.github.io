@@ -902,9 +902,9 @@ a:hover { color: var(--accent-teal-light); }
       <div class="fact-row"><span class="fact-label">Released</span><span class="fact-value">30 July 2025 (Steam)<br>iOS / iPadOS &mdash; December 9, 2026</span></div>
       <div class="fact-row"><span class="fact-label">Latest update</span><span class="fact-value">1.5.1, November 2026</span></div>
       <div class="fact-row"><span class="fact-label">Platforms</span><span class="fact-value">PC (Steam): out now<br>iPhone &amp; iPad (<a href="https://apps.apple.com/app/the-shamans-ark/id6803576662" target="_blank" rel="noopener">App Store</a>): out now<br>Nintendo Switch: January 2027</span></div>
-      <div class="fact-row"><span class="fact-label">Price</span><span class="fact-value">$9.99 on Steam<br>iPhone &amp; iPad: free to download, $7.99 Full Adventure Unlock<br><small>US stores</small></span></div>
-      <div class="fact-row"><span class="fact-label">Steam reviews</span><span class="fact-value"><a href="https://store.steampowered.com/app/2433860/The_Shamans_Ark/#app_reviews_hash" target="_blank" rel="noopener">Positive: 97% of 47</a><br><small>as of 20 Dec 2026</small></span></div>
-      <div class="fact-row"><span class="fact-label">Languages</span><span class="fact-value">English, Russian, German, Spanish, Japanese, Korean, Simplified &amp; Traditional Chinese</span></div>
+      <div class="fact-row"><span class="fact-label">Price</span><span class="fact-value">$9.99 on Steam<br>iPhone &amp; iPad: free to download, <span id="ios-price">$7.99</span> Full Adventure Unlock<br><small>US stores</small></span></div>
+      <div class="fact-row"><span class="fact-label">Steam reviews</span><span class="fact-value"><a href="https://store.steampowered.com/app/2433860/The_Shamans_Ark/#app_reviews_hash" target="_blank" rel="noopener">Positive: 97% of 47</a><br><small>as of 28 Dec 2026</small></span></div>
+      <div class="fact-row"><span class="fact-label">Languages</span><span class="fact-value">English, Russian, German, Spanish, Japanese, Korean, Simplified &amp; Traditional Chinese; also French on iPhone &amp; iPad</span></div>
       <div class="fact-row"><span class="fact-label">Input</span><span class="fact-value">Full controller support</span></div>
       <div class="fact-row"><span class="fact-label">Engine</span><span class="fact-value">Unity</span></div>
       <div class="fact-row"><span class="fact-label">Trailer</span><span class="fact-value"><a href="#trailer">Rhythm combat trailer</a></span></div>
@@ -1221,7 +1221,7 @@ a:hover { color: var(--accent-teal-light); }
 <section class="section" id="players">
   <div class="screenshots-intro fade-in">
     <h2>What Players Say</h2>
-    <p><a href="https://store.steampowered.com/app/2433860/The_Shamans_Ark/#app_reviews_hash" target="_blank" rel="noopener">Positive on Steam: 97% of 47 user reviews</a> (read 21 Dec 2026). The quotes below are verbatim; each links to its source. One is spoken, from a video, and links to the moment it is said.</p>
+    <p><a href="https://store.steampowered.com/app/2433860/The_Shamans_Ark/#app_reviews_hash" target="_blank" rel="noopener">Positive on Steam: 97% of 47 user reviews</a> (read 28 Dec 2026). The quotes below are verbatim; each links to its source. One is spoken, from a video, and links to the moment it is said.</p>
   </div>
   <div class="quote-grid">
     <figure class="quote fade-in">
@@ -1290,6 +1290,12 @@ a:hover { color: var(--accent-teal-light); }
       <span class="play-who">Ickoleh</span>
       <span class="play-meta">German &middot; YouTube</span>
       <span class="play-meta">First look</span>
+    </a>
+    <a class="play fade-in" href="https://youtu.be/OR33-M7z8XA" target="_blank" rel="noopener">
+      <span class="play-thumb"><img src="https://i.ytimg.com/vi/OR33-M7z8XA/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></span>
+      <span class="play-who">YOSOYMIGE</span>
+      <span class="play-meta">Spanish &middot; YouTube</span>
+      <span class="play-meta">First-look stream</span>
     </a>
     <a class="play fade-in" href="https://youtu.be/v35vUhlD-cw" target="_blank" rel="noopener">
       <span class="play-thumb"><img src="https://i.ytimg.com/vi/v35vUhlD-cw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></span>
@@ -1548,6 +1554,28 @@ fetch(u,{cache:'force-cache'}).then(function(r){return r.text();}).then(function
 return fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():a;}).then(function(b){
 var m=String(b.length);if(a!==b&&sessionStorage.getItem(k)!==m){sessionStorage.setItem(k,m);location.reload();}});
 }).catch(function(){});}catch(e){}})();
+</script>
+<!-- iPhone/iPad price (US): edit only this block. A sale shows from "from" up to the day before "until" (UTC), then the next sale or the regular price. -->
+<script type="application/json" id="price-data">
+{ "regular": "$7.99", "sales": [
+  { "price": "$5.99", "from": "2026-12-22", "until": "2027-01-05" },
+  { "price": "$6.99", "from": "2027-01-05", "until": "2027-01-19" },
+  { "price": "$5.99", "from": "2027-01-19", "until": "2027-02-16" },
+  { "price": "$6.99", "from": "2027-02-16", "until": "2027-03-02" }
+] }
+</script>
+<script>
+(function () {
+  var el = document.getElementById('ios-price'), raw = document.getElementById('price-data');
+  if (!el || !raw) return;
+  var p; try { p = JSON.parse(raw.textContent); } catch (e) { return; }
+  var today = new Date().toISOString().slice(0, 10);
+  var s = p.sales.filter(function (x) { return x.from <= today && today < x.until; })[0];
+  if (!s) return;
+  var d = new Date(s.until + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 1);
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  el.textContent = s.price + ' (sale until ' + d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ', regular price ' + p.regular + ')';
+})();
 </script>
 </body>
 </html>
