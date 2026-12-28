@@ -439,6 +439,9 @@ var m=String(b.length);if(a!==b&&sessionStorage.getItem(k)!==m){sessionStorage.s
   "ios":   { "regular": "$6.99", "sales": [
     { "price": "$4.99", "from": "2026-11-28", "until": "2026-12-05", "label": "launch price" },
     { "price": "$2.99", "from": "2026-12-18", "until": "2027-01-03", "label": "holiday sale" }
+  ] },
+  "switch": { "regular": "$7.99", "sales": [
+    { "price": "$6.39", "from": "2026-12-28", "until": "2027-01-11", "label": "launch price" }
   ] }
 }
 </script>
@@ -454,13 +457,15 @@ var m=String(b.length);if(a!==b&&sessionStorage.getItem(k)!==m){sessionStorage.s
     var s = (p.sales || []).filter(function (x) { return x.from <= today && today < x.until; })[0];
     return s ? { now: s.price, note: s.price + ' (' + (s.label || 'sale') + ') until ' + lastDay(s.until) + ', then ' + p.regular } : { now: p.regular, note: p.regular };
   }
-  var st = current(data.steam), io = current(data.ios);
+  var st = current(data.steam), io = current(data.ios), sw = current(data.switch);
   var small = document.createElement('small');
   small.textContent = 'US stores. On iPhone/iPad the game is free to download; the Full Game Unlock is ' + io.note;
   dd.textContent = '';
   dd.appendChild(document.createTextNode('Steam: ' + st.note));
   dd.appendChild(document.createElement('br'));
   dd.appendChild(document.createTextNode('iPhone/iPad: free + ' + io.now));
+  dd.appendChild(document.createElement('br'));
+  dd.appendChild(document.createTextNode('Nintendo Switch: ' + sw.note));
   dd.appendChild(small);
 })();
 </script>
